@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>دلیل الحیران - بخش اول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--p:#6d5dfc;--pd:#5746d4;--bg:#f8f9ff;--c:#fff;--t:#1e293b;--tl:#64748b;--b:#e2e8f0;--e:#ef4444}
+    [data-theme=dark]{--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--tl:#94a3b8;--b:#334155}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;padding-bottom:80px}
+    header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:1rem;text-align:center;position:sticky;top:0;z-index:10}
+    .container{padding:1rem}
+    .card{background:var(--c);border-radius:12px;box-shadow:0 4px 12px #0001;margin:1rem 0;padding:1.2rem;border:1px solid var(--b)}
+    .title{font-size:1.2rem;font-weight:600;color:var(--p);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+    input,select{width:100%;padding:.8rem;margin:.4rem 0;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:var(--t)}
+    button{width:100%;padding:.9rem;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .calc{background:var(--p);color:#fff}
+    .save{background:#22c55e;color:#fff;margin-top:.5rem}
+    .result{margin-top:1rem;padding:1rem;background:rgba(109,93,252,.05);border-radius:8px;border:1px solid var(--b);white-space:pre-wrap}
+    .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--c);border-top:1px solid var(--b);display:flex;z-index:10}
+    .nav-item{flex:1;text-align:center;padding:.7rem .3rem;color:var(--tl);font-size:.78rem;cursor:pointer}
+    .nav-item.active{color:var(--p);font-weight:600}
+    .nav-item i{font-size:1.3rem;margin-bottom:.25rem;display:block}
+    .page{display:none}
+    .page.active{display:block}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>دلیل الحیران – بخش اول</h1>
+  <p>فصل ۱ تا ۷ + تنظیمات</p>
+</header>
+
+<div class="container">
+
+  <div id="p1" class="page active">
+    <div class="card">
+      <div class="title"><i class="fas fa-brain"></i> فصل ۱ – سبب القادم</div>
+      <input id="n1" placeholder="اسم خودت">
+      <input id="m1" placeholder="اسم مادر">
+      <select id="d1">
+        <option value="السبت">السبت</option><option value="الاحد">الاحد</option><option value="الاثنین">الاثنین</option>
+        <option value="الثلاث">الثلاث</option><option value="الاربعا">الاربعا</option><option value="الخمیس">الخمیس</option><option value="الجمعه">الجمعه</option>
+      </select>
+      <button class="calc" onclick="calc(1)">محاسبه</button>
+      <div id="r1" class="result"></div>
+      <button class="save" onclick="save(1)">ذخیره</button>
+    </div>
+  </div>
+
+  <div id="p2" class="page">
+    <div class="card">
+      <div class="title"><i class="fas fa-heart"></i> فصل ۲ – محبت زن به مرد</div>
+      <input id="w2" placeholder="اسم زن">
+      <input id="m2" placeholder="اسم مرد">
+      <button class="calc" onclick="calc(2)">محاسبه</button>
+      <div id="r2" class="result"></div>
+      <button class="save" onclick="save(2)">ذخیره</button>
+    </div>
+  </div>
+
+  <!-- فصل‌های ۳ تا ۷ فعلاً پیام ساده -->
+  <div id="p3" class="page"><div class="card"><div class="title">فصل ۳</div><p>در حال تکمیل...</p></div></div>
+  <div id="p4" class="page"><div class="card"><div class="title">فصل ۴</div><p>در حال تکمیل...</p></div></div>
+  <div id="p5" class="page"><div class="card"><div class="title">فصل ۵</div><p>در حال تکمیل...</p></div></div>
+  <div id="p6" class="page"><div class="card"><div class="title">فصل ۶</div><p>در حال تکمیل...</p></div></div>
+  <div id="p7" class="page"><div class="card"><div class="title">فصل ۷</div><p>در حال تکمیل...</p></div></div>
+
+  <div id="ps" class="page">
+    <div class="card">
+      <div class="title"><i class="fas fa-cog"></i> تنظیمات</div>
+      <button onclick="toggleTheme()">تغییر تم</button>
+      <div id="saved" style="margin-top:1.5rem"></div>
+      <button onclick="clearAll()" style="background:var(--e);color:#fff;margin-top:1rem">پاک کردن ذخیره‌ها</button>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="go(1)"><i class="fas fa-1"></i>۱</div>
+  <div class="nav-item" onclick="go(2)"><i class="fas fa-2"></i>۲</div>
+  <div class="nav-item" onclick="go(3)"><i class="fas fa-3"></i>۳</div>
+  <div class="nav-item" onclick="go(4)"><i class="fas fa-4"></i>۴</div>
+  <div class="nav-item" onclick="go(5)"><i class="fas fa-5"></i>۵</div>
+  <div class="nav-item" onclick="go(6)"><i class="fas fa-6"></i>۶</div>
+  <div class="nav-item" onclick="go(7)"><i class="fas fa-7"></i>۷</div>
+  <div class="nav-item" onclick="go('s')"><i class="fas fa-cog"></i></div>
+</nav>
+
+<script>
+const AB = {'ا':1,'آ':1,'أ':1,'إ':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ی':10,'ک':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};
+
+function nrm(t){return t?t.replace(/[آأإءئى]/g,'ا').replace(/[^ا-ی]/g,'').trim():''}
+function abj(t){let s=0;for(let c of nrm(t))s+=(AB[c]||0);return s}
+function sub(t,n){while(t>=n)t-=n;return t||n}
+
+function calc(f){
+  let r=document.getElementById('r'+f);r.innerHTML='';
+  try{
+    let txt='';
+    if(f===1){
+      let a=abj(document.getElementById('n1').value);
+      let b=abj(document.getElementById('m1').value);
+      let d=abj(document.getElementById('d1').value);
+      let tot=a+b+d;
+      let rem=sub(tot,7);
+      const m=[null,'برای مصلحت خاص','برای فکر فاسد','برای دزدی','برای انجام کار خیر','برای انجام کار شر','به خاطر فساد بین زنان','برای محبت'];
+      txt=m[rem]||'عدد نامعتبر';
+    }else if(f===2){
+      let w=abj(document.getElementById('w2').value);
+      let m=abj(document.getElementById('m2').value);
+      let tot=w+m;
+      let rem=sub(tot,3);
+      const m=[null,'زن، مرد را دوست دارد','زن، مرد را دوست ندارد','وضعیت بین دوست داشتن و نداشتن است'];
+      txt=m[rem]||'عدد نامعتبر';
+    }else txt='این فصل هنوز کامل نیست – بگو کدوم فصل رو اول اضافه کنم';
+    r.innerHTML=txt;
+  }catch(e){r.innerHTML=`<span style="color:var(--e)">خطا: ${e.message}</span>`;}
+}
+
+function save(f){
+  let t=document.getElementById('r'+f).innerText.trim();
+  if(!t||t.includes('خطا')||t.includes('هنوز'))return alert('چیزی برای ذخیره نیست');
+  let a=JSON.parse(localStorage.getItem('dh')||'[]');
+  a.push({f,t,time:new Date().toLocaleString('fa-IR')});
+  localStorage.setItem('dh',JSON.stringify(a));
+  alert('ذخیره شد');
+}
+
+function loadS(){
+  let c=document.getElementById('saved');c.innerHTML='<h3>نتایج ذخیره‌شده</h3>';
+  let a=JSON.parse(localStorage.getItem('dh')||'[]');
+  if(!a.length){c.innerHTML+='<p>هنوز چیزی ذخیره نشده</p>';return;}
+  a.forEach(i=>{
+    let d=document.createElement('div');
+    d.style='padding:.8rem 0;border-bottom:1px solid var(--b)';
+    d.innerHTML=`فصل ${i.f}: ${i.t}<br><small>${i.time}</small>`;
+    c.appendChild(d);
+  });
+}
+
+function clearAll(){if(confirm('مطمئنی؟')){localStorage.removeItem('dh');loadS();}}
+
+function toggleTheme(){
+  let th=document.documentElement.dataset.theme==='dark'?'':'dark';
+  document.documentElement.dataset.theme=th;
+  localStorage.setItem('th',th);
+}
+
+if(localStorage.getItem('th')==='dark')document.documentElement.dataset.theme='dark';
+
+function go(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  let t=p==='s'?'ps':'p'+p;
+  document.getElementById(t).classList.add('active');
+  document.querySelector(`[onclick="go(${p==='s'?'\'s\'':p})"]`).classList.add('active');
+  if(p==='s')loadS();
+}
+
+go(1);
+</script>
+</body>
+</html>
